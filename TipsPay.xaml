@@ -1,0 +1,333 @@
+﻿<UserControl x:Class="DineOps.TipsPay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent"
+             FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#F59E0B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="MinWidth" Value="90"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#D97706"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#B45309"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#475569"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="MinWidth" Value="90"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#334155"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button">
+            <Setter Property="Background" Value="#DC2626"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="MinWidth" Value="90"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#B91C1C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+
+        <Style x:Key="Metric" TargetType="Border">
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="18,14"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F1F5F9"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F8FAFC"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="RowHeight" Value="36"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F1F5F9"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32">
+
+            <!-- Header -->
+            <StackPanel Margin="0,0,0,24">
+                <TextBlock Text="Tips &amp; Pay" FontSize="28" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock Text="Record tips and review employee work summaries"
+                           FontSize="13" Foreground="#64748B" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- Section 1: Today's Tips -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Today's Tips" FontSize="18" FontWeight="SemiBold"
+                               Foreground="#0F172A" Margin="0,0,0,16"/>
+
+                    <!-- Today's totals -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Style="{StaticResource Metric}">
+                            <StackPanel>
+                                <TextBlock Text="TOTAL TIPS TODAY" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="#64748B" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="lblTodayTipsTotal" Text="$0.00" FontSize="24"
+                                           FontWeight="Bold" Foreground="#16A34A"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource Metric}">
+                            <StackPanel>
+                                <TextBlock Text="PEOPLE WORKED TODAY" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="#64748B" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="lblTodayTipsPeople" Text="0" FontSize="24"
+                                           FontWeight="Bold" Foreground="#0F172A"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Record tips form -->
+                    <TextBlock Text="Record Tips" FontSize="14" FontWeight="SemiBold"
+                               Foreground="#0F172A" Margin="0,0,0,10"/>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Employee ID / Name" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtTipEmp"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Tips ($)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtTipAmount"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Date" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtTipDate"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button x:Name="btnSaveTip" Click="btnSaveTip_Click" Content="Save Tip"
+                            Style="{StaticResource PrimaryButton}"
+                            HorizontalAlignment="Left" Margin="0,0,0,20"/>
+
+                    <!-- Grid header row with show all -->
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Today's Tip Records" FontSize="14"
+                                   FontWeight="SemiBold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                        <Button Grid.Column="1" x:Name="btnShowAllTips" Click="btnShowAllTips_Click" Content="Show All Saved Tips"
+                                Style="{StaticResource SecondaryButton}"/>
+                    </Grid>
+
+                    <DataGrid x:Name="dgTips" Height="260">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tips ID" Binding="{Binding TipsID}" Width="90"/>
+                            <DataGridTextColumn Header="Employee ID" Binding="{Binding EmployeeID}" Width="110"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Tips" Binding="{Binding Tips}" Width="100"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 2: Delete Tip -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Delete Tip Record" FontSize="18" FontWeight="SemiBold"
+                               Foreground="#0F172A" Margin="0,0,0,16"/>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <TextBlock Text="Tips ID" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtTipIDDelete" Width="320"/>
+                        </StackPanel>
+                        <Button x:Name="btnDeleteTip" Click="btnDeleteTip_Click" Content="Delete"
+                                Style="{StaticResource DangerButton}"
+                                Margin="12,22,0,0" VerticalAlignment="Top"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 3: Employee Work Summary -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Employee Work Summary" FontSize="18" FontWeight="SemiBold"
+                               Foreground="#0F172A" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Employee ID / Name" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtEmpHoursQuery" Width="320"/>
+                        </StackPanel>
+                        <Button x:Name="btnGetWeeklyHours" Click="btnGetWeeklyHours_Click" Content="Get Weekly Hours"
+                                Style="{StaticResource PrimaryButton}"
+                                Margin="12,22,0,0" VerticalAlignment="Top"/>
+                        <Button x:Name="btnShowEmpRecords" Click="btnShowEmpRecords_Click" Content="Show All Records"
+                                Style="{StaticResource SecondaryButton}"
+                                Margin="8,22,0,0" VerticalAlignment="Top"/>
+                    </StackPanel>
+
+                    <!-- Weekly hours display (populated by btnGetWeeklyHours) -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Style="{StaticResource Metric}">
+                            <StackPanel>
+                                <TextBlock Text="CURRENT WEEK" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="#64748B" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="lblCurrentWeekHours" Text="0.0 hrs" FontSize="22"
+                                           FontWeight="Bold" Foreground="#0F172A"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource Metric}">
+                            <StackPanel>
+                                <TextBlock Text="LAST WEEK" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="#64748B" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="lblLastWeekHours" Text="0.0 hrs" FontSize="22"
+                                           FontWeight="Bold" Foreground="#0F172A"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="4" Style="{StaticResource Metric}">
+                            <StackPanel>
+                                <TextBlock Text="PREVIOUS WEEK" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="#64748B" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="lblPreviousWeekHours" Text="0.0 hrs" FontSize="22"
+                                           FontWeight="Bold" Foreground="#0F172A"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <DataGrid x:Name="dgEmpSummary" Height="280">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="110"/>
+                            <DataGridTextColumn Header="Clock ID" Binding="{Binding ClockID}" Width="90"/>
+                            <DataGridTextColumn Header="Clocked In" Binding="{Binding ClockedIn}" Width="100"/>
+                            <DataGridTextColumn Header="Clocked Out" Binding="{Binding ClockedOut}" Width="100"/>
+                            <DataGridTextColumn Header="Hours" Binding="{Binding TotalHoursWorked}" Width="80"/>
+                            <DataGridTextColumn Header="Cost" Binding="{Binding TotalCost}" Width="100"/>
+                            <DataGridTextColumn Header="Tips" Binding="{Binding Tips}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

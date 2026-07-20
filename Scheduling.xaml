@@ -1,0 +1,417 @@
+﻿<UserControl x:Class="DineOps.Scheduling"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent"
+             FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#F59E0B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="MinWidth" Value="90"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#D97706"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#B45309"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#475569"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="MinWidth" Value="90"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#334155"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button">
+            <Setter Property="Background" Value="#DC2626"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="MinWidth" Value="90"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#B91C1C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="DayHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="4,0,4,8"/>
+        </Style>
+
+        <Style x:Key="RowLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F1F5F9"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F8FAFC"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="RowHeight" Value="36"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F1F5F9"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+
+        <Style x:Key="DayCell" TargetType="TextBox">
+            <Setter Property="Padding" Value="6,6"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32">
+
+            <!-- Header -->
+            <StackPanel Margin="0,0,0,24">
+                <TextBlock Text="Scheduling" FontSize="28" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock Text="Create, view, and update weekly schedules"
+                           FontSize="13" Foreground="#64748B" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- Section 1: Create Schedule -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Create Schedule" FontSize="18" FontWeight="SemiBold"
+                               Foreground="#0F172A" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <StackPanel>
+                            <TextBlock Text="Employee ID / Name" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtSchedEmpSearch" Width="320"/>
+                        </StackPanel>
+                        <Button x:Name="btnSchedFind" Click="btnSchedFind_Click" Content="Find"
+                                Style="{StaticResource SecondaryButton}"
+                                Margin="12,22,0,0" VerticalAlignment="Top"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Day headers -->
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Saturday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Sunday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="3" Text="Monday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="4" Text="Tuesday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="5" Text="Wednesday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="6" Text="Thursday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="7" Text="Friday" Style="{StaticResource DayHeader}"/>
+
+                        <!-- Start Time row -->
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Start Time" Style="{StaticResource RowLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtStartSa" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="2" x:Name="txtStartSu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" x:Name="txtStartMo" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="4" x:Name="txtStartTu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="5" x:Name="txtStartWe" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="6" x:Name="txtStartTh" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="7" x:Name="txtStartFr" Style="{StaticResource DayCell}"/>
+
+                        <!-- End Time row -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="End Time" Style="{StaticResource RowLabel}"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtEndSa" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="2" x:Name="txtEndSu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="3" x:Name="txtEndMo" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="4" x:Name="txtEndTu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="5" x:Name="txtEndWe" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="6" x:Name="txtEndTh" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="7" x:Name="txtEndFr" Style="{StaticResource DayCell}"/>
+
+                        <!-- Break Time row -->
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Break" Style="{StaticResource RowLabel}"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtBreakSa" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="2" x:Name="txtBreakSu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="3" x:Name="txtBreakMo" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="4" x:Name="txtBreakTu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="5" x:Name="txtBreakWe" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="6" x:Name="txtBreakTh" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="7" x:Name="txtBreakFr" Style="{StaticResource DayCell}"/>
+
+                        <!-- Station row -->
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Station" Style="{StaticResource RowLabel}"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" x:Name="txtStationSa" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="2" x:Name="txtStationSu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="3" x:Name="txtStationMo" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="4" x:Name="txtStationTu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="5" x:Name="txtStationWe" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="6" x:Name="txtStationTh" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="7" x:Name="txtStationFr" Style="{StaticResource DayCell}"/>
+                    </Grid>
+
+                    <Button x:Name="btnSaveSchedule" Click="btnSaveSchedule_Click" Content="Save Schedule"
+                            Style="{StaticResource PrimaryButton}"
+                            HorizontalAlignment="Left" Margin="0,20,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 2: View Schedules -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="View Schedules" FontSize="18" FontWeight="SemiBold"
+                               Foreground="#0F172A" Margin="0,0,0,16"/>
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <TextBox x:Name="txtSchedSearchID" Width="320"
+                                     ToolTip="Schedule ID or Employee Name"/>
+                            <Button x:Name="btnSchedSearch" Click="btnSchedSearch_Click" Content="Search"
+                                    Style="{StaticResource PrimaryButton}" Margin="8,0,0,0"/>
+                            <Button x:Name="btnSchedDelete" Click="btnSchedDelete_Click" Content="Delete"
+                                    Style="{StaticResource DangerButton}" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" x:Name="btnSchedShowAll" Click="btnSchedShowAll_Click" Content="Show All"
+                                Style="{StaticResource SecondaryButton}"/>
+                    </Grid>
+                    <Grid>
+                    <DataGrid x:Name="dgSchedules" Height="280">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Schedule ID" Binding="{Binding ScheduleID}" Width="100"/>
+                            <DataGridTextColumn Header="Employee ID" Binding="{Binding EmployeeID}" Width="100"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="120"/>
+                            <DataGridTextColumn Header="Shift" Binding="{Binding Shift}" Width="90"/>
+                            <DataGridTextColumn Header="Saturday" Binding="{Binding Saturday}" Width="170"/>
+                            <DataGridTextColumn Header="Sunday" Binding="{Binding Sunday}" Width="170"/>
+                            <DataGridTextColumn Header="Monday" Binding="{Binding Monday}" Width="170"/>
+                            <DataGridTextColumn Header="Tuesday" Binding="{Binding Tuesday}" Width="170"/>
+                            <DataGridTextColumn Header="Wednesday" Binding="{Binding Wednesday}" Width="170"/>
+                            <DataGridTextColumn Header="Thursday" Binding="{Binding Thursday}" Width="170"/>
+                            <DataGridTextColumn Header="Friday" Binding="{Binding Friday}" Width="170"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 3: Update Schedule -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Update Schedule" FontSize="18" FontWeight="SemiBold"
+                               Foreground="#0F172A" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <StackPanel>
+                            <TextBlock Text="Schedule ID" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtUpdSchedID" Width="320"/>
+                        </StackPanel>
+                        <Button x:Name="btnUpdSchedFind" Click="btnUpdSchedFind_Click" Content="Find"
+                                Style="{StaticResource SecondaryButton}"
+                                Margin="12,22,0,0" VerticalAlignment="Top"/>
+                    </StackPanel>
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Day headers -->
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Saturday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Sunday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="3" Text="Monday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="4" Text="Tuesday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="5" Text="Wednesday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="6" Text="Thursday" Style="{StaticResource DayHeader}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="7" Text="Friday" Style="{StaticResource DayHeader}"/>
+
+                        <!-- Start Time -->
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Start Time" Style="{StaticResource RowLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtUpdStartSa" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="2" x:Name="txtUpdStartSu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" x:Name="txtUpdStartMo" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="4" x:Name="txtUpdStartTu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="5" x:Name="txtUpdStartWe" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="6" x:Name="txtUpdStartTh" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="1" Grid.Column="7" x:Name="txtUpdStartFr" Style="{StaticResource DayCell}"/>
+
+                        <!-- End Time -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="End Time" Style="{StaticResource RowLabel}"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtUpdEndSa" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="2" x:Name="txtUpdEndSu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="3" x:Name="txtUpdEndMo" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="4" x:Name="txtUpdEndTu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="5" x:Name="txtUpdEndWe" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="6" x:Name="txtUpdEndTh" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="2" Grid.Column="7" x:Name="txtUpdEndFr" Style="{StaticResource DayCell}"/>
+
+                        <!-- Break -->
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Break" Style="{StaticResource RowLabel}"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtUpdBreakSa" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="2" x:Name="txtUpdBreakSu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="3" x:Name="txtUpdBreakMo" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="4" x:Name="txtUpdBreakTu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="5" x:Name="txtUpdBreakWe" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="6" x:Name="txtUpdBreakTh" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="3" Grid.Column="7" x:Name="txtUpdBreakFr" Style="{StaticResource DayCell}"/>
+
+                        <!-- Station -->
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Station" Style="{StaticResource RowLabel}"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" x:Name="txtUpdStationSa" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="2" x:Name="txtUpdStationSu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="3" x:Name="txtUpdStationMo" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="4" x:Name="txtUpdStationTu" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="5" x:Name="txtUpdStationWe" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="6" x:Name="txtUpdStationTh" Style="{StaticResource DayCell}"/>
+                        <TextBox Grid.Row="4" Grid.Column="7" x:Name="txtUpdStationFr" Style="{StaticResource DayCell}"/>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <StackPanel Width="220">
+                            <TextBlock Text="Shift" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtUpdShift"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Button x:Name="btnUpdateSchedule" Click="btnUpdateSchedule_Click" Content="Update Schedule"
+                            Style="{StaticResource PrimaryButton}"
+                            HorizontalAlignment="Left" Margin="0,20,0,0"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="Dashboard.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Employees.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Scheduling.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="TimeClock.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="TipsPay.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

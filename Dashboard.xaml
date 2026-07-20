@@ -1,0 +1,309 @@
+﻿<UserControl x:Class="DineOps.Dashboard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent"
+             FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+        <!-- Card/panel wrapper -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,12,12"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32">
+
+            <!-- Module header -->
+            <StackPanel Margin="0,0,0,28">
+                <TextBlock Text="Dashboard" FontSize="28" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock Text="Operational overview for today and the past week"
+                           FontSize="13" Foreground="#64748B" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- Section 1: Today -->
+            <TextBlock Text="Today" FontSize="18" FontWeight="SemiBold"
+                       Foreground="#0F172A" Margin="0,0,0,14"/>
+
+            <UniformGrid Columns="4" Rows="2" Margin="0,0,0,24">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="EXPECTED TODAY" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtTodayExpected" Text="0" FontSize="32"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="employees" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="CLOCKED IN" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtTodayClockedIn" Text="0" FontSize="32"
+                                   FontWeight="Bold" Foreground="#16A34A"/>
+                        <TextBlock Text="employees" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="NO-SHOWS" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtTodayNoShows" Text="0" FontSize="32"
+                                   FontWeight="Bold" Foreground="#DC2626"/>
+                        <TextBlock Text="employees" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="HOURS CLOCKED IN" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtTodayHoursClockedIn" Text="0.0" FontSize="32"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="hours" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VARIANCE HOURS" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtTodayVarianceHours" Text="0.0" FontSize="32"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="hours over/under schedule" FontSize="11"
+                                   Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="EST. LABOR COST" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtTodayLaborCost" Text="$0.00" FontSize="32"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="total for today" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VARIANCE COST" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtTodayVarianceCost" Text="$0.00" FontSize="32"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="over/under scheduled cost" FontSize="11"
+                                   Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="TIPS COLLECTED" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtTodayTips" Text="$0.00" FontSize="32"
+                                   FontWeight="Bold" Foreground="#16A34A"/>
+                        <TextBlock Text="total for today" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Section 2: Last 7 days -->
+            <TextBlock Text="Last 7 Days" FontSize="18" FontWeight="SemiBold"
+                       Foreground="#0F172A" Margin="0,0,0,14"/>
+
+            <UniformGrid Columns="5" Rows="1">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL HOURS" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtWeekHours" Text="0.0" FontSize="28"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="hours worked" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="LABOR COST" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtWeekLaborCost" Text="$0.00" FontSize="28"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="total spent" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VARIANCE HOURS" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtWeekVarianceHours" Text="0.0" FontSize="28"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="hours over/under" FontSize="11"
+                                   Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VARIANCE COST" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtWeekVarianceCost" Text="$0.00" FontSize="28"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="over/under budget" FontSize="11"
+                                   Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL TIPS" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtWeekTips" Text="$0.00" FontSize="28"
+                                   FontWeight="Bold" Foreground="#16A34A"/>
+                        <TextBlock Text="collected" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Section 3: Last 14 days -->
+            <TextBlock Text="Last 14 Days" FontSize="18" FontWeight="SemiBold"
+           Foreground="#0F172A" Margin="0,0,0,14"/>
+
+            <UniformGrid Columns="5" Rows="1">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL HOURS" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtFortHours" Text="0.0" FontSize="28"
+                       FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="hours worked" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="LABOR COST" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtFortLaborCost" Text="$0.00" FontSize="28"
+                       FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="total spent" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VARIANCE HOURS" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtFortVarianceHours" Text="0.0" FontSize="28"
+                       FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="hours over/under" FontSize="11"
+                       Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VARIANCE COST" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtFortVarianceCost" Text="$0.00" FontSize="28"
+                       FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="over/under budget" FontSize="11"
+                       Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL TIPS" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtFortTips" Text="$0.00" FontSize="28"
+                       FontWeight="Bold" Foreground="#16A34A"/>
+                        <TextBlock Text="collected" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Section 3: Last 30 days -->
+            <TextBlock Text="Last 30 Days" FontSize="18" FontWeight="SemiBold"
+           Foreground="#0F172A" Margin="0,0,0,14"/>
+
+            <UniformGrid Columns="5" Rows="1">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL HOURS" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtMonthHours" Text="0.0" FontSize="28"
+                       FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="hours worked" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="LABOR COST" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtMonthLaborCost" Text="$0.00" FontSize="28"
+                       FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="total spent" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VARIANCE HOURS" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtMonthVarianceHours" Text="0.0" FontSize="28"
+                       FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="hours over/under" FontSize="11"
+                       Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="VARIANCE COST" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtMonthVarianceCost" Text="$0.00" FontSize="28"
+                       FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="over/under budget" FontSize="11"
+                       Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL TIPS" FontSize="11" FontWeight="SemiBold"
+                       Foreground="#64748B" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtMonthTips" Text="$0.00" FontSize="28"
+                       FontWeight="Bold" Foreground="#16A34A"/>
+                        <TextBlock Text="collected" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Section: Report -->
+            <TextBlock Text="Report" FontSize="18" FontWeight="SemiBold"
+           Foreground="#0F172A" Margin="0,16,0,14"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel x:Name="pnlReport"/>
+            </Border>
+
+            <!-- Section: Recommendations -->
+            <TextBlock Text="Recommendations (Last 30 Days)" FontSize="18" FontWeight="SemiBold"
+           Foreground="#0F172A" Margin="0,16,0,14"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel x:Name="pnlRecommendations"/>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
